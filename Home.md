@@ -17,3 +17,44 @@ Keskusmuisti | 4GB
 Ytimet | 4
 Levytila | 60GB
 Verkkokortti | Host-only (VMNet2)
+
+Käyttöjärjestelmänä on _Windows Server 2022 Standard_
+
+| Asetus | Arvo |
+|---|---|
+Device name | JTAD1
+Processor | Intel (R) Core (TM) i5-9500 @ 3.00GHz 3.00GHz (4 processors)
+Installed RAM | 4,00 GB
+Device ID | 
+Product ID | 
+System type | 64-bit operating system, x64-based processor
+
+### Asennetut roolit
+
+Kone on metsän ensimmäinen kontrolleri. Siinä on seuraavat roolit:
+
+1. Active Directory Domain Services
+2. Domain Name Services
+
+ADDS:n asetukset ovat seuraavat
+
+```powershell
+
+#
+# Windows PowerShell script for AD DS Deployment
+#
+
+Import-Module ADDSDeployment
+Install-ADDSForest `
+-CreateDnsDelegation:$false `
+-DatabasePath "C:\Windows\NTDS" `
+-DomainMode "WinThreshold" `
+-DomainName "systemmaintenance.intra" `
+-DomainNetbiosName "SYSTEMMAINTENAN" `
+-ForestMode "WinThreshold" `
+-InstallDns:$true `
+-LogPath "C:\Windows\NTDS" `
+-NoRebootOnCompletion:$false `
+-SysvolPath "C:\Windows\SYSVOL" `
+-Force:$true
+```
